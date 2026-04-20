@@ -1,0 +1,1011 @@
+<!-- Сайт розроблено студенткою Маргаритою Булавіною, група ФТБ 4-9 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BarberHouse — Барбершоп у Києві</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --black: #111110;
+  --white: #fafaf8;
+  --cream: #f4f0e8;
+  --cream2: #ede8dc;
+  --accent: #c8a96e;
+  --accent-dark: #a88748;
+  --gray: #888;
+  --gray-light: #bbb;
+  --border: #e0dcd4;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--white); color: var(--black); overflow-x: hidden; font-size: 16px; line-height: 1.6; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--sans); cursor: pointer; }
+
+/* ===== NAVIGATION ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.1rem 3rem;
+  background: rgba(250,250,248,0.96); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+.logo { font-family: var(--serif); font-size: 1.55rem; font-weight: 600; letter-spacing: 0.04em; }
+.logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links li a {
+  display: block; padding: 0.4rem 1.1rem;
+  font-size: 0.78rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--gray); transition: color 0.25s; border-radius: 2px;
+}
+.nav-links li a:hover, .nav-links li a.active { color: var(--black); }
+.nav-links li a.active { color: var(--black); font-weight: 500; }
+.nav-cta {
+  padding: 0.6rem 1.5rem; background: var(--black); color: var(--white);
+  font-size: 0.76rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+  border: none; transition: background 0.25s;
+}
+.nav-cta:hover { background: #333; }
+
+/* ===== PAGES ===== */
+.page { display: none; min-height: 100vh; padding-top: 70px; }
+.page.active { display: block; }
+/* Fade-in animation */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.page.active > * { animation: fadeUp 0.5s ease both; }
+.page.active > *:nth-child(1) { animation-delay: 0.05s; }
+.page.active > *:nth-child(2) { animation-delay: 0.12s; }
+.page.active > *:nth-child(3) { animation-delay: 0.19s; }
+.page.active > *:nth-child(4) { animation-delay: 0.26s; }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block; border: none;
+  padding: 0.9rem 2.2rem; font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase; transition: all 0.25s; cursor: pointer;
+}
+.btn-dark { background: var(--black); color: var(--white); }
+.btn-dark:hover { background: #2a2a2a; transform: translateY(-1px); }
+.btn-outline { background: transparent; border: 1px solid var(--black); color: var(--black); }
+.btn-outline:hover { background: var(--black); color: var(--white); }
+.btn-accent { background: var(--accent); color: var(--white); }
+.btn-accent:hover { background: var(--accent-dark); }
+
+/* ===== SECTION HEADER ===== */
+.sec-tag { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; }
+.sec-title { font-family: var(--serif); font-size: 2.6rem; font-weight: 300; line-height: 1.15; }
+.sec-sub { font-size: 0.85rem; color: var(--gray); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.4rem; }
+
+/* ===== HOME PAGE ===== */
+/* Hero */
+.hero {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 70px); border-bottom: 1px solid var(--border);
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 5rem 3.5rem; border-right: 1px solid var(--border);
+}
+.hero-tag { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+.hero-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
+.hero-title { font-family: var(--serif); font-size: 4.5rem; font-weight: 300; line-height: 1.05; margin-bottom: 1.5rem; }
+.hero-title em { font-style: italic; color: var(--accent); }
+.hero-desc { font-size: 0.9rem; color: var(--gray); line-height: 1.85; max-width: 380px; margin-bottom: 2.5rem; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-right {
+  background: var(--cream); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; position: relative; overflow: hidden;
+}
+.hero-bg-pattern {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(200,169,110,0.04) 30px, rgba(200,169,110,0.04) 31px);
+}
+.hero-center-content { position: relative; text-align: center; padding: 3rem; }
+.big-scissors {
+  font-size: 6rem; line-height: 1; margin-bottom: 1.5rem;
+  opacity: 0.12; display: block; filter: grayscale(1);
+  font-family: serif;
+}
+.hero-tagline { font-family: var(--serif); font-size: 2rem; font-weight: 300; font-style: italic; opacity: 0.35; line-height: 1.4; max-width: 250px; }
+.hero-badge {
+  position: absolute; bottom: 2.5rem; right: 2.5rem;
+  width: 100px; height: 100px; border-radius: 50%;
+  background: var(--black); color: var(--white);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; line-height: 1.5;
+}
+.hero-badge strong { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; display: block; }
+
+/* Stats bar */
+.stats-bar {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+.stat-item {
+  padding: 2.2rem 2rem; text-align: center;
+  border-right: 1px solid var(--border);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num { font-family: var(--serif); font-size: 2.8rem; font-weight: 300; color: var(--accent); line-height: 1; }
+.stat-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-top: 0.4rem; }
+
+/* About strip */
+.about-strip {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--border);
+}
+.about-left { padding: 4.5rem 3.5rem; border-right: 1px solid var(--border); }
+.about-left p { font-size: 0.9rem; color: var(--gray); line-height: 1.9; margin-top: 1.5rem; max-width: 420px; }
+.about-right { padding: 4.5rem 3.5rem; background: var(--cream); display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
+.value-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+.value-num { font-family: var(--serif); font-size: 1.4rem; color: var(--accent); font-weight: 300; min-width: 28px; line-height: 1; margin-top: 2px; }
+.value-text h4 { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.2rem; }
+.value-text p { font-size: 0.82rem; color: var(--gray); line-height: 1.6; }
+
+/* Gallery */
+.gallery-section { padding: 4.5rem 3rem; border-bottom: 1px solid var(--border); }
+.gallery-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; }
+.gallery-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); }
+.gallery-item {
+  aspect-ratio: 1; background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; cursor: pointer;
+}
+.gallery-item:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; min-height: 280px; }
+.gallery-inner { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; transition: transform 0.4s; }
+.gallery-item:hover .gallery-inner { transform: scale(1.04); }
+.gallery-num { font-family: var(--serif); font-size: 4.5rem; font-weight: 300; opacity: 0.08; line-height: 1; }
+.gallery-item:first-child .gallery-num { font-size: 7rem; }
+.gallery-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); opacity: 0.7; margin-top: 0.5rem; }
+.gallery-overlay {
+  position: absolute; inset: 0; background: rgba(17,17,17,0.55);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.3s;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay span { color: #fff; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* Reviews */
+.reviews-section { padding: 4.5rem 3rem; border-bottom: 1px solid var(--border); }
+.reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.review-card { padding: 2rem; background: var(--cream); position: relative; }
+.review-card::before { content: '\201C'; font-family: var(--serif); font-size: 5rem; color: var(--accent); opacity: 0.2; position: absolute; top: 0.5rem; left: 1.2rem; line-height: 1; }
+.stars { color: var(--accent); letter-spacing: 2px; font-size: 0.8rem; margin-bottom: 0.8rem; }
+.review-text { font-family: var(--serif); font-size: 1.05rem; font-style: italic; line-height: 1.65; color: #333; margin-bottom: 1.2rem; }
+.review-author { display: flex; align-items: center; gap: 0.8rem; }
+.author-avatar {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--black);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 500; color: var(--white);
+}
+.author-name { font-size: 0.8rem; font-weight: 500; }
+.author-date { font-size: 0.72rem; color: var(--gray); }
+
+/* ===== SERVICES PAGE ===== */
+.services-hero {
+  padding: 4rem 3rem 3rem; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.services-hero h1 { font-family: var(--serif); font-size: 3.8rem; font-weight: 300; line-height: 1.1; }
+.services-hero p { font-size: 0.88rem; color: var(--gray); max-width: 320px; line-height: 1.7; }
+
+/* Calculator */
+.calc-bar {
+  display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+  padding: 1.2rem 3rem; background: var(--cream); border-bottom: 1px solid var(--border);
+}
+.calc-bar label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray); }
+.calc-result {
+  margin-left: auto; display: flex; align-items: center; gap: 1.5rem;
+}
+.calc-total-label { font-size: 0.75rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; }
+.calc-total-num { font-family: var(--serif); font-size: 1.8rem; font-weight: 300; color: var(--accent); }
+
+/* Filters */
+.filter-row {
+  padding: 1.2rem 3rem; display: flex; gap: 0.6rem; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border); background: var(--white);
+  position: sticky; top: 70px; z-index: 10;
+}
+.filter-btn {
+  padding: 0.45rem 1.1rem; font-size: 0.72rem; font-weight: 400;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border: 1px solid var(--border); background: transparent; color: var(--gray);
+  transition: all 0.2s;
+}
+.filter-btn.active, .filter-btn:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+
+/* Services list */
+.services-list { padding: 0 3rem 3rem; }
+.service-row {
+  display: grid; grid-template-columns: auto 1fr auto auto;
+  align-items: center; gap: 1.5rem;
+  padding: 1.6rem 0; border-bottom: 1px solid var(--border);
+  transition: padding-left 0.25s; cursor: default;
+}
+.service-row:hover { padding-left: 0.6rem; }
+.service-row.hidden { display: none; }
+.service-index { font-family: var(--serif); font-size: 0.9rem; color: var(--gray-light); width: 28px; }
+.service-info {}
+.service-cat-badge {
+  display: inline-block; font-size: 0.65rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent);
+  background: rgba(200,169,110,0.1); padding: 0.2rem 0.6rem;
+  margin-bottom: 0.3rem;
+}
+.service-name { font-family: var(--serif); font-size: 1.35rem; font-weight: 400; }
+.service-desc { font-size: 0.8rem; color: var(--gray); margin-top: 0.15rem; }
+.service-dur { font-size: 0.78rem; color: var(--gray); white-space: nowrap; }
+.service-price { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; white-space: nowrap; }
+.service-add {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: transparent; border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: var(--gray); cursor: pointer;
+  transition: all 0.2s; flex-shrink: 0;
+}
+.service-add:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+.service-add.selected { background: var(--accent); color: var(--white); border-color: var(--accent); }
+
+/* Cart */
+.cart-strip {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 500;
+  background: var(--black); color: var(--white);
+  padding: 1rem 3rem; display: flex; align-items: center; justify-content: space-between;
+  transform: translateY(100%); transition: transform 0.35s cubic-bezier(.22,.68,0,1.2);
+}
+.cart-strip.visible { transform: translateY(0); }
+.cart-info { font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+.cart-info span { color: #fff; font-weight: 500; }
+.cart-total { font-family: var(--serif); font-size: 1.5rem; font-weight: 300; color: var(--accent); }
+.cart-btn {
+  padding: 0.7rem 1.8rem; background: var(--accent); color: var(--white);
+  border: none; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; cursor: pointer; transition: background 0.2s;
+}
+.cart-btn:hover { background: var(--accent-dark); }
+
+/* ===== CONTACTS PAGE ===== */
+.contacts-grid {
+  display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 70px);
+}
+.contacts-left { padding: 4.5rem 3.5rem; border-right: 1px solid var(--border); }
+.contact-cards { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0; }
+.contact-card { padding: 1.5rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 1.2rem; }
+.contact-icon {
+  width: 40px; height: 40px; background: var(--cream); display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0; font-size: 1rem;
+}
+.contact-card-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.3rem; }
+.contact-card-val { font-size: 0.95rem; font-weight: 500; }
+.contact-card-sub { font-size: 0.8rem; color: var(--gray); margin-top: 0.2rem; }
+.hours-table { margin-top: 2rem; width: 100%; }
+.hours-table td { padding: 0.5rem 0; font-size: 0.85rem; border-bottom: 1px solid var(--border); }
+.hours-table td:last-child { text-align: right; color: var(--gray); }
+.hours-today td { font-weight: 500; color: var(--accent); }
+
+/* Map */
+.map-placeholder {
+  background: var(--cream); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; min-height: 300px;
+  position: relative; overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.map-bg { position: absolute; inset: 0; opacity: 0.07; background-image: repeating-linear-gradient(0deg, var(--black), var(--black) 1px, transparent 1px, transparent 40px), repeating-linear-gradient(90deg, var(--black), var(--black) 1px, transparent 1px, transparent 40px); }
+.map-pin { position: relative; text-align: center; }
+.map-pin-icon { font-size: 3rem; display: block; }
+.map-pin-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-top: 0.5rem; }
+.map-address { font-family: var(--serif); font-size: 1.3rem; font-weight: 300; margin-top: 0.3rem; }
+
+/* Form */
+.form-section { padding: 4.5rem 3.5rem; }
+.form-section h2 { font-family: var(--serif); font-size: 2.2rem; font-weight: 300; margin-bottom: 0.5rem; }
+.form-section p { font-size: 0.85rem; color: var(--gray); margin-bottom: 2rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group.full { grid-column: span 2; }
+.form-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
+.form-input, .form-select, .form-textarea {
+  padding: 0.8rem 1rem; border: 1px solid var(--border); background: var(--white);
+  font-family: var(--sans); font-size: 0.9rem; color: var(--black);
+  outline: none; transition: border-color 0.2s; -webkit-appearance: none; appearance: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--accent); }
+.form-textarea { min-height: 120px; resize: vertical; }
+.form-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+.form-submit { margin-top: 1rem; width: 100%; padding: 1rem; background: var(--black); color: var(--white); border: none; font-family: var(--sans); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.25s; }
+.form-submit:hover { background: #2a2a2a; }
+.form-success { display: none; margin-top: 1.5rem; padding: 1.2rem 1.5rem; background: rgba(200,169,110,0.1); border-left: 3px solid var(--accent); }
+.form-success.visible { display: block; }
+.form-success p { color: var(--black); font-size: 0.9rem; margin: 0; }
+.form-success strong { display: block; font-size: 1rem; margin-bottom: 0.3rem; }
+
+/* ===== FOOTER ===== */
+footer {
+  border-top: 1px solid var(--border); padding: 2.5rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--cream); flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; }
+.footer-logo span { color: var(--accent); }
+.footer-author { font-size: 0.78rem; color: var(--gray); text-align: center; }
+.footer-author strong { color: var(--black); }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); transition: color 0.2s; cursor: pointer; }
+.footer-links a:hover { color: var(--black); }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 5rem; right: 2rem; z-index: 2000;
+  padding: 0.9rem 1.5rem; background: var(--black); color: var(--white);
+  font-size: 0.82rem; letter-spacing: 0.03em;
+  transform: translateY(20px); opacity: 0; transition: all 0.3s;
+  pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* Scroll indicator */
+.scroll-line {
+  position: fixed; top: 70px; left: 0; height: 2px; background: var(--accent);
+  z-index: 999; transition: width 0.1s; width: 0%;
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-line" id="scrollLine"></div>
+<div class="toast" id="toast"></div>
+
+<!-- NAVIGATION -->
+<nav id="mainNav">
+  <div class="logo">Barber<span>House</span></div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="showPage('home',this); return false;">Головна</a></li>
+    <li><a href="#" onclick="showPage('services',this); return false;">Послуги</a></li>
+    <li><a href="#" onclick="showPage('gallery',this); return false;">Галерея</a></li>
+    <li><a href="#" onclick="showPage('reviews',this); return false;">Відгуки</a></li>
+    <li><a href="#" onclick="showPage('contacts',this); return false;">Контакти</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('contacts', document.querySelector('.nav-links a:last-of-type')); document.getElementById('nameInput').focus()">
+    Записатись
+  </button>
+</nav>
+
+<!-- CART STRIP -->
+<div class="cart-strip" id="cartStrip">
+  <div class="cart-info">Обрано: <span id="cartCount">0</span> послуг</div>
+  <div class="cart-total" id="cartTotalDisplay">₴0</div>
+  <button class="cart-btn" onclick="showPage('contacts', null); showToast('Перейдіть до форми для запису!')">Записатись →</button>
+  <button style="background:transparent;border:none;color:rgba(255,255,255,0.4);font-size:1.2rem;cursor:pointer;margin-left:1rem" onclick="clearCart()">✕</button>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: HOME                                                   -->
+<!-- ============================================================ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Барбершоп у серці Києва</div>
+      <h1 class="hero-title">Майстерність<br>у кожній<br><em>деталі</em></h1>
+      <p class="hero-desc">BarberHouse — це простір, де класичні традиції зустрічаються з сучасним стилем. Ми піклуємось про кожного клієнта та забезпечуємо першокласний сервіс.</p>
+      <div class="hero-actions">
+        <button class="btn btn-dark" onclick="showPage('contacts', null); setTimeout(()=>document.getElementById('nameInput').focus(),400)">Записатися</button>
+        <button class="btn btn-outline" onclick="showPage('services', document.querySelectorAll('.nav-links a')[1])">Наші послуги</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-bg-pattern"></div>
+      <div class="hero-center-content">
+        <span class="big-scissors">✂</span>
+        <p class="hero-tagline">Де стиль стає мистецтвом</p>
+      </div>
+      <div class="hero-badge">
+        <strong>8+</strong>
+        років досвіду
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num" id="cnt1">0</div><div class="stat-label">Задоволених клієнтів</div></div>
+    <div class="stat-item"><div class="stat-num" id="cnt2">0</div><div class="stat-label">Майстрів у команді</div></div>
+    <div class="stat-item"><div class="stat-num" id="cnt3">0</div><div class="stat-label">Послуг у меню</div></div>
+    <div class="stat-item"><div class="stat-num" id="cnt4">0</div><div class="stat-label">Років на ринку</div></div>
+  </div>
+
+  <!-- About -->
+  <div class="about-strip">
+    <div class="about-left">
+      <div class="sec-tag">Про нас</div>
+      <h2 class="sec-title">Ми — більше ніж барбершоп</h2>
+      <p>BarberHouse заснований у 2016 році з простою ідеєю: чоловіки заслуговують на місце, де можна відчути себе як вдома й водночас отримати сервіс найвищого рівня.</p>
+      <p style="margin-top:1rem">Наші майстри регулярно проходять навчання в Україні та за кордоном, щоб завжди бути в курсі актуальних тенденцій чоловічого грумінгу.</p>
+    </div>
+    <div class="about-right">
+      <div class="value-item">
+        <span class="value-num">01</span>
+        <div class="value-text"><h4>Преміум матеріали</h4><p>Використовуємо лише сертифіковані засоби для волосся та шкіри від провідних брендів.</p></div>
+      </div>
+      <div class="value-item">
+        <span class="value-num">02</span>
+        <div class="value-text"><h4>Досвідчені майстри</h4><p>Команда сертифікованих барберів із досвідом від 3 до 10 років.</p></div>
+      </div>
+      <div class="value-item">
+        <span class="value-num">03</span>
+        <div class="value-text"><h4>Комфортна атмосфера</h4><p>Зручне крісло, напій на ваш вибір і розмова або тиша — як вам зручно.</p></div>
+      </div>
+      <div class="value-item">
+        <span class="value-num">04</span>
+        <div class="value-text"><h4>Точний запис</h4><p>Поважаємо ваш час: стрижки починаються вчасно, без очікування.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery preview -->
+  <section class="gallery-section">
+    <div class="gallery-header">
+      <div>
+        <div class="sec-tag">Галерея робіт</div>
+        <h2 class="sec-title">Наші роботи</h2>
+      </div>
+      <button class="btn btn-outline" onclick="showPage('gallery', document.querySelectorAll('.nav-links a')[2])">Всі роботи</button>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><div class="gallery-inner"><span class="gallery-num">✂</span><span class="gallery-label">Класична стрижка</span></div><div class="gallery-overlay"><span>Переглянути</span></div></div>
+      <div class="gallery-item"><div class="gallery-inner"><span class="gallery-num">I</span><span class="gallery-label">Fade стрижка</span></div><div class="gallery-overlay"><span>Переглянути</span></div></div>
+      <div class="gallery-item"><div class="gallery-inner"><span class="gallery-num">II</span><span class="gallery-label">Оформлення бороди</span></div><div class="gallery-overlay"><span>Переглянути</span></div></div>
+      <div class="gallery-item"><div class="gallery-inner"><span class="gallery-num">III</span><span class="gallery-label">Комбо догляд</span></div><div class="gallery-overlay"><span>Переглянути</span></div></div>
+      <div class="gallery-item"><div class="gallery-inner"><span class="gallery-num">IV</span><span class="gallery-label">Укладка</span></div><div class="gallery-overlay"><span>Переглянути</span></div></div>
+    </div>
+  </section>
+
+  <!-- Reviews preview -->
+  <section class="reviews-section">
+    <div class="sec-tag">Відгуки клієнтів</div>
+    <h2 class="sec-title">Що кажуть наші клієнти</h2>
+    <div class="reviews-grid" id="homeReviews"></div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <button class="btn btn-outline" onclick="showPage('reviews', document.querySelectorAll('.nav-links a')[3])">Всі відгуки</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Barber<span>House</span></div>
+    <div class="footer-author">Сайт розроблено студенткою <strong>Маргаритою Булавіною</strong>, група <strong>ФТБ 4-9</strong></div>
+    <div class="footer-links">
+      <a onclick="showPage('home',null)">Головна</a>
+      <a onclick="showPage('services',null)">Послуги</a>
+      <a onclick="showPage('contacts',null)">Контакти</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: SERVICES                                               -->
+<!-- ============================================================ -->
+<div class="page" id="page-services">
+
+  <div class="services-hero">
+    <div>
+      <div class="sec-tag">Прайс-лист</div>
+      <h1>Наші послуги</h1>
+    </div>
+    <p>Оберіть потрібні послуги й одразу побачите загальну вартість. Натисніть «+» щоб додати до розрахунку.</p>
+  </div>
+
+  <!-- Calculator -->
+  <div class="calc-bar">
+    <label>Калькулятор вартості:</label>
+    <div style="font-size:0.82rem;color:var(--gray)">Оберіть послуги зі списку нижче</div>
+    <div class="calc-result">
+      <span class="calc-total-label">Разом:</span>
+      <span class="calc-total-num" id="calcTotal">₴0</span>
+      <button class="btn btn-outline" style="padding:0.5rem 1.2rem;font-size:0.72rem" onclick="clearCart()">Очистити</button>
+      <button class="btn btn-accent" style="padding:0.5rem 1.5rem;font-size:0.72rem" onclick="showPage('contacts',null);showToast('Перейдіть до форми запису!')">Записатись</button>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterServices('all',this)">Всі</button>
+    <button class="filter-btn" onclick="filterServices('Стрижка',this)">Стрижки</button>
+    <button class="filter-btn" onclick="filterServices('Борода',this)">Борода</button>
+    <button class="filter-btn" onclick="filterServices('Догляд',this)">Догляд</button>
+    <button class="filter-btn" onclick="filterServices('Комбо',this)">Комбо</button>
+  </div>
+
+  <!-- Services list -->
+  <div class="services-list" id="servicesList"></div>
+
+  <footer>
+    <div class="footer-logo">Barber<span>House</span></div>
+    <div class="footer-author">Сайт розроблено студенткою <strong>Маргаритою Булавіною</strong>, група <strong>ФТБ 4-9</strong></div>
+    <div class="footer-links">
+      <a onclick="showPage('home',null)">Головна</a>
+      <a onclick="showPage('services',null)">Послуги</a>
+      <a onclick="showPage('contacts',null)">Контакти</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: GALLERY                                                -->
+<!-- ============================================================ -->
+<div class="page" id="page-gallery">
+  <div style="padding:4rem 3rem 2rem;border-bottom:1px solid var(--border)">
+    <div class="sec-tag">Портфоліо</div>
+    <h1 style="font-family:var(--serif);font-size:3.8rem;font-weight:300">Галерея робіт</h1>
+    <p style="color:var(--gray);margin-top:0.5rem;font-size:0.88rem">Кожна стрижка — це індивідуальний підхід і увага до деталей</p>
+  </div>
+
+  <!-- Gallery Filter -->
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterGallery('all',this)">Всі роботи</button>
+    <button class="filter-btn" onclick="filterGallery('cuts',this)">Стрижки</button>
+    <button class="filter-btn" onclick="filterGallery('beard',this)">Бороди</button>
+    <button class="filter-btn" onclick="filterGallery('style',this)">Укладки</button>
+  </div>
+
+  <div id="galleryGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);padding:1px;margin:0 3rem 3rem"></div>
+
+  <footer>
+    <div class="footer-logo">Barber<span>House</span></div>
+    <div class="footer-author">Сайт розроблено студенткою <strong>Маргаритою Булавіною</strong>, група <strong>ФТБ 4-9</strong></div>
+    <div class="footer-links">
+      <a onclick="showPage('home',null)">Головна</a>
+      <a onclick="showPage('services',null)">Послуги</a>
+      <a onclick="showPage('contacts',null)">Контакти</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: REVIEWS                                                -->
+<!-- ============================================================ -->
+<div class="page" id="page-reviews">
+  <div style="padding:4rem 3rem 2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-end">
+    <div>
+      <div class="sec-tag">Відгуки</div>
+      <h1 style="font-family:var(--serif);font-size:3.8rem;font-weight:300">Що кажуть клієнти</h1>
+    </div>
+    <div style="text-align:right">
+      <div style="font-family:var(--serif);font-size:3rem;font-weight:300;color:var(--accent)">4.9</div>
+      <div style="color:var(--accent);letter-spacing:3px">★★★★★</div>
+      <div style="font-size:0.78rem;color:var(--gray);margin-top:0.3rem">На основі 200+ відгуків</div>
+    </div>
+  </div>
+
+  <!-- Rating breakdown -->
+  <div style="padding:2rem 3rem;border-bottom:1px solid var(--border);background:var(--cream);display:flex;gap:3rem;flex-wrap:wrap">
+    <div id="ratingBreakdown"></div>
+    <div style="flex:1;min-width:200px">
+      <p style="font-size:0.82rem;color:var(--gray);line-height:1.8">Рейтинг BarberHouse формується на основі реальних відгуків клієнтів після відвідування. Ми цінуємо кожну думку і постійно вдосконалюємось.</p>
+    </div>
+  </div>
+
+  <div id="allReviewsGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding:3rem"></div>
+
+  <footer>
+    <div class="footer-logo">Barber<span>House</span></div>
+    <div class="footer-author">Сайт розроблено студенткою <strong>Маргаритою Булавіною</strong>, група <strong>ФТБ 4-9</strong></div>
+    <div class="footer-links">
+      <a onclick="showPage('home',null)">Головна</a>
+      <a onclick="showPage('services',null)">Послуги</a>
+      <a onclick="showPage('contacts',null)">Контакти</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE: CONTACTS                                               -->
+<!-- ============================================================ -->
+<div class="page" id="page-contacts">
+  <div class="contacts-grid">
+    <!-- Left: info -->
+    <div class="contacts-left">
+      <div class="sec-tag">Де нас знайти</div>
+      <h2 class="sec-title">Контакти</h2>
+
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-card-label">Адреса</div>
+            <div class="contact-card-val">вул. Хрещатик, 22, Київ</div>
+            <div class="contact-card-sub">3-й поверх, офіс 8</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-card-label">Телефон</div>
+            <div class="contact-card-val">+38 (044) 555-77-88</div>
+            <div class="contact-card-sub">Дзвінки та Viber/Telegram</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-card-label">Email</div>
+            <div class="contact-card-val">hello@barberhouse.ua</div>
+            <div class="contact-card-sub">Відповідаємо протягом години</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-card-label">Соціальні мережі</div>
+            <div class="contact-card-val">@barberhouse_kyiv</div>
+            <div class="contact-card-sub">Instagram · Facebook · TikTok</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--serif);font-size:1.3rem;font-weight:300;margin-top:2.5rem;margin-bottom:0.5rem">Графік роботи</h3>
+      <table class="hours-table">
+        <tr><td>Понеділок — П'ятниця</td><td>10:00 — 21:00</td></tr>
+        <tr><td>Субота</td><td>09:00 — 20:00</td></tr>
+        <tr class="hours-today"><td>Неділя</td><td>10:00 — 18:00</td></tr>
+      </table>
+
+      <!-- Map placeholder -->
+      <div class="map-placeholder" style="margin-top:2rem;border-radius:0;min-height:200px">
+        <div class="map-bg"></div>
+        <div class="map-pin">
+          <span class="map-pin-icon">📌</span>
+          <div class="map-pin-label">BarberHouse</div>
+          <div class="map-address">вул. Хрещатик, 22</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: form -->
+    <div style="padding:4.5rem 3.5rem">
+      <div class="form-section" style="padding:0">
+        <div class="sec-tag">Онлайн-запис</div>
+        <h2>Записатись на прийом</h2>
+        <p>Заповніть форму і ми підтвердимо запис протягом 30 хвилин</p>
+
+        <div class="form-grid" id="bookingForm">
+          <div class="form-group">
+            <label class="form-label">Ваше ім'я *</label>
+            <input class="form-input" id="nameInput" type="text" placeholder="Олександр" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Телефон *</label>
+            <input class="form-input" id="phoneInput" type="tel" placeholder="+38 (___) ___-__-__" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Послуга</label>
+            <select class="form-select" id="serviceSelect">
+              <option value="">— Оберіть послугу —</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Майстер</label>
+            <select class="form-select" id="masterSelect">
+              <option value="">— Будь-який майстер —</option>
+              <option>Дмитро (старший барбер)</option>
+              <option>Артем (fade-спеціаліст)</option>
+              <option>Максим (класика)</option>
+              <option>Ярослав (борода)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Дата</label>
+            <input class="form-input" id="dateInput" type="date">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Час</label>
+            <select class="form-select" id="timeSelect">
+              <option value="">— Оберіть час —</option>
+              <option>10:00</option><option>10:30</option><option>11:00</option>
+              <option>11:30</option><option>12:00</option><option>12:30</option>
+              <option>13:00</option><option>14:00</option><option>14:30</option>
+              <option>15:00</option><option>15:30</option><option>16:00</option>
+              <option>16:30</option><option>17:00</option><option>17:30</option>
+              <option>18:00</option><option>18:30</option><option>19:00</option>
+              <option>19:30</option><option>20:00</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Коментар</label>
+            <textarea class="form-textarea" id="commentInput" placeholder="Побажання щодо стрижки, алергії, особливі прохання..."></textarea>
+          </div>
+          <div class="form-group full">
+            <button class="form-submit" onclick="submitForm()">Надіслати заявку →</button>
+          </div>
+        </div>
+
+        <div class="form-success" id="formSuccess">
+          <strong>✓ Заявку прийнято!</strong>
+          Дякуємо, <span id="successName">Олександре</span>! Ми зв'яжемося з вами за номером <span id="successPhone"></span> для підтвердження запису. Чекаємо вас у BarberHouse!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Barber<span>House</span></div>
+    <div class="footer-author">Сайт розроблено студенткою <strong>Маргаритою Булавіною</strong>, група <strong>ФТБ 4-9</strong></div>
+    <div class="footer-links">
+      <a onclick="showPage('home',null)">Головна</a>
+      <a onclick="showPage('services',null)">Послуги</a>
+      <a onclick="showPage('contacts',null)">Контакти</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================ -->
+<!-- JAVASCRIPT                                                   -->
+<!-- ============================================================ -->
+<script>
+// ===== DATA =====
+const services = [
+  { id:1, cat:'Стрижка', name:'Класична стрижка', desc:'Стрижка ножицями або машинкою в класичному стилі', dur:'45 хв', price:350 },
+  { id:2, cat:'Стрижка', name:'Fade стрижка', desc:'Плавний перехід від коротких до довших волосин', dur:'60 хв', price:450 },
+  { id:3, cat:'Стрижка', name:'Стрижка машинкою', desc:'Рівна стрижка по всій довжині', dur:'35 хв', price:280 },
+  { id:4, cat:'Стрижка', name:'Дитяча стрижка', desc:'Для хлопчиків до 12 років, з особливим підходом', dur:'30 хв', price:220 },
+  { id:5, cat:'Стрижка', name:'Чоловіча модельна', desc:'Авторська стрижка з урахуванням типу обличчя', dur:'75 хв', price:550 },
+  { id:6, cat:'Борода', name:'Оформлення бороди', desc:'Підстригання та формування контурів бороди', dur:'30 хв', price:250 },
+  { id:7, cat:'Борода', name:'Гоління небезпечною бритвою', desc:'Класичне королівське гоління з теплим рушником', dur:'45 хв', price:380 },
+  { id:8, cat:'Борода', name:'Trimming бороди', desc:'Підрівнювання бороди машинкою без оформлення', dur:'20 хв', price:180 },
+  { id:9, cat:'Догляд', name:'Мийка голови + укладка', desc:'Шампунь, кондиціонер, фен і стайлінг', dur:'30 хв', price:200 },
+  { id:10, cat:'Догляд', name:'Маска для волосся', desc:'Живильна маска для відновлення структури волосся', dur:'20 хв', price:220 },
+  { id:11, cat:'Догляд', name:'Тонування бороди', desc:'Фарбування або відновлення кольору бороди', dur:'40 хв', price:350 },
+  { id:12, cat:'Догляд', name:'Скраб для голови', desc:'Глибоке очищення шкіри голови', dur:'25 хв', price:280 },
+  { id:13, cat:'Комбо', name:'Стрижка + Борода', desc:'Класична стрижка та оформлення бороди', dur:'75 хв', price:550 },
+  { id:14, cat:'Комбо', name:'Стрижка + Укладка', desc:'Стрижка ножицями та стайлінг на виході', dur:'60 хв', price:480 },
+  { id:15, cat:'Комбо', name:'VIP-пакет', desc:'Стрижка + борода + маска + скраб голови', dur:'120 хв', price:950 },
+];
+
+const reviews = [
+  { name:'Олексій Петренко', init:'ОП', rating:5, text:'Давно шукав свого барбера і нарешті знайшов. Дмитро — справжній майстер своєї справи. Стрижка тримається ідеально вже другий тиждень.', date:'12 квіт. 2025', service:'Fade стрижка' },
+  { name:'Михайло Ковальчук', init:'МК', rating:5, text:'Чудова атмосфера, чисто, стильно. Підходжу вже рік, жодного разу не був розчарований. Найкращий барбершоп Києва!', date:'8 квіт. 2025', service:'Стрижка + Борода' },
+  { name:'Сергій Бондар', init:'СБ', rating:5, text:'Записався онлайн, прийшов точно вчасно — все ідеально. Майстер порекомендував стиль під мій тип обличчя. Результат перевершив очікування.', date:'5 квіт. 2025', service:'Модельна стрижка' },
+  { name:'Андрій Мартиненко', init:'АМ', rating:4, text:'Хороший рівень сервісу. Гоління небезпечною бритвою — це взагалі окремий вид задоволення. Рекомендую спробувати.', date:'29 бер. 2025', service:'Гоління бритвою' },
+  { name:'Роман Шевченко', init:'РШ', rating:5, text:'VIP-пакет — це топ! Займає 2 години, але воно того варте. Виходиш як новий чоловік. Буду повертатись регулярно.', date:'22 бер. 2025', service:'VIP-пакет' },
+  { name:'Іван Кравченко', init:'ІК', rating:5, text:'Привів сина на першу стрижку — хлопці були дуже уважні і терплячі. Дитяча стрижка пройшла без сліз і навіть з посмішкою.', date:'15 бер. 2025', service:'Дитяча стрижка' },
+  { name:'Денис Гриценко', init:'ДГ', rating:5, text:'Знайшов завдяки рекомендації друга. Арт виконує fade на найвищому рівні. Прийду ще через місяць точно.', date:'10 бер. 2025', service:'Fade стрижка' },
+  { name:'Тарас Лисенко', init:'ТЛ', rating:4, text:'Приємне місце, поважливий персонал. Тонування бороди зроблено акуратно, тримається вже 3 тижні. Трохи дорого, але якість відповідає.', date:'2 бер. 2025', service:'Тонування бороди' },
+  { name:'Владислав Мороз', init:'ВМ', rating:5, text:'Ярослав — справжній профі по бороді. Формує ідеальний контур. Оформлення тривало 30 хвилин, результат — на 4 тижні вперед.', date:'25 лют. 2025', service:'Оформлення бороди' },
+];
+
+const galleryItems = [
+  { cat:'cuts', label:'Класична стрижка', num:'I' },
+  { cat:'cuts', label:'Fade Low', num:'II' },
+  { cat:'beard', label:'Повна борода', num:'III' },
+  { cat:'style', label:'Тестурна укладка', num:'IV' },
+  { cat:'cuts', label:'Crew Cut', num:'V' },
+  { cat:'beard', label:'Stubble борода', num:'VI' },
+  { cat:'style', label:'Слік-бек', num:'VII' },
+  { cat:'cuts', label:'Fade High', num:'VIII' },
+  { cat:'beard', label:'Підведення контуру', num:'IX' },
+  { cat:'style', label:'Матова укладка', num:'X' },
+  { cat:'cuts', label:'Scissor Cut', num:'XI' },
+  { cat:'beard', label:'Королівське гоління', num:'XII' },
+];
+
+// ===== STATE =====
+let cart = {};
+let cartTotal = 0;
+
+// ===== NAVIGATION =====
+function showPage(pageId, linkEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  if (linkEl) linkEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ===== SCROLL PROGRESS =====
+window.addEventListener('scroll', () => {
+  const el = document.documentElement;
+  const pct = (el.scrollTop / (el.scrollHeight - el.clientHeight)) * 100;
+  document.getElementById('scrollLine').style.width = pct + '%';
+  document.getElementById('mainNav').classList.toggle('scrolled', el.scrollTop > 20);
+});
+
+// ===== COUNTER ANIMATION =====
+function animateCounter(id, target, suffix) {
+  const el = document.getElementById(id);
+  let start = 0; const dur = 1500;
+  const step = () => {
+    start += Math.ceil(target / (dur / 16));
+    if (start >= target) { el.textContent = target + (suffix || ''); return; }
+    el.textContent = start + (suffix || '');
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+setTimeout(() => {
+  animateCounter('cnt1', 2400, '+');
+  animateCounter('cnt2', 6, '');
+  animateCounter('cnt3', 15, '');
+  animateCounter('cnt4', 8, '');
+}, 400);
+
+// ===== RENDER HOME REVIEWS (3) =====
+function renderHomeReviews() {
+  const container = document.getElementById('homeReviews');
+  container.innerHTML = reviews.slice(0,3).map(r => `
+    <div class="review-card">
+      <div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+      <p class="review-text">${r.text}</p>
+      <div class="review-author">
+        <div class="author-avatar">${r.init}</div>
+        <div>
+          <div class="author-name">${r.name}</div>
+          <div class="author-date">${r.date} · ${r.service}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+renderHomeReviews();
+
+// ===== RENDER ALL REVIEWS =====
+function renderAllReviews() {
+  document.getElementById('allReviewsGrid').innerHTML = reviews.map(r => `
+    <div class="review-card">
+      <div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+      <p class="review-text">${r.text}</p>
+      <div class="review-author">
+        <div class="author-avatar">${r.init}</div>
+        <div>
+          <div class="author-name">${r.name}</div>
+          <div class="author-date">${r.date} · ${r.service}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Rating breakdown
+  const counts = {5:0,4:0,3:0,2:0,1:0};
+  reviews.forEach(r => counts[r.rating]++);
+  const total = reviews.length;
+  document.getElementById('ratingBreakdown').innerHTML = [5,4,3,2,1].map(n => `
+    <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.5rem">
+      <span style="font-size:0.8rem;width:16px">${n}</span>
+      <span style="color:var(--accent);font-size:0.8rem">★</span>
+      <div style="width:200px;height:6px;background:var(--border);border-radius:3px">
+        <div style="width:${Math.round((counts[n]/total)*100)}%;height:100%;background:var(--accent);border-radius:3px"></div>
+      </div>
+      <span style="font-size:0.78rem;color:var(--gray)">${counts[n]}</span>
+    </div>
+  `).join('');
+}
+renderAllReviews();
+
+// ===== RENDER SERVICES =====
+function renderServices() {
+  const list = document.getElementById('servicesList');
+  list.innerHTML = services.map((s, i) => `
+    <div class="service-row" data-cat="${s.cat}" id="svc-${s.id}">
+      <span class="service-index">${String(i+1).padStart(2,'0')}</span>
+      <div class="service-info">
+        <span class="service-cat-badge">${s.cat}</span>
+        <div class="service-name">${s.name}</div>
+        <div class="service-desc">${s.desc}</div>
+      </div>
+      <span class="service-dur">⏱ ${s.dur}</span>
+      <span class="service-price">₴${s.price}</span>
+      <button class="service-add" id="btn-${s.id}" onclick="toggleService(${s.id})" title="Додати до кошика">+</button>
+    </div>
+  `).join('');
+}
+renderServices();
+
+// ===== FILTER SERVICES =====
+function filterServices(cat, el) {
+  document.querySelectorAll('.filter-row .filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.service-row').forEach(row => {
+    row.classList.toggle('hidden', cat !== 'all' && row.dataset.cat !== cat);
+  });
+}
+
+// ===== CART =====
+function toggleService(id) {
+  const svc = services.find(s => s.id === id);
+  const btn = document.getElementById('btn-' + id);
+  if (cart[id]) {
+    delete cart[id];
+    btn.textContent = '+';
+    btn.classList.remove('selected');
+  } else {
+    cart[id] = svc;
+    btn.textContent = '✓';
+    btn.classList.add('selected');
+  }
+  updateCart();
+}
+function updateCart() {
+  const ids = Object.keys(cart);
+  cartTotal = ids.reduce((sum, id) => sum + cart[id].price, 0);
+  document.getElementById('cartCount').textContent = ids.length;
+  document.getElementById('cartTotalDisplay').textContent = '₴' + cartTotal;
+  document.getElementById('calcTotal').textContent = '₴' + cartTotal;
+  document.getElementById('cartStrip').classList.toggle('visible', ids.length > 0);
+}
+function clearCart() {
+  Object.keys(cart).forEach(id => {
+    cart[id] = null;
+    const btn = document.getElementById('btn-' + id);
+    if (btn) { btn.textContent = '+'; btn.classList.remove('selected'); }
+  });
+  cart = {}; updateCart();
+}
+
+// ===== SERVICE SELECT IN FORM =====
+const sel = document.getElementById('serviceSelect');
+services.forEach(s => {
+  const opt = document.createElement('option');
+  opt.value = s.id;
+  opt.textContent = `${s.name} — ₴${s.price}`;
+  sel.appendChild(opt);
+});
+
+// ===== GALLERY =====
+function renderGallery(filter) {
+  const grid = document.getElementById('galleryGrid');
+  const filtered = filter === 'all' ? galleryItems : galleryItems.filter(g => g.cat === filter);
+  grid.innerHTML = filtered.map(g => `
+    <div class="gallery-item" style="aspect-ratio:1;background:var(--cream);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer" onclick="showToast('${g.label}')">
+      <div class="gallery-inner" style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;transition:transform 0.4s">
+        <span style="font-family:var(--serif);font-size:4rem;font-weight:300;opacity:0.1;line-height:1">${g.num}</span>
+        <span style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);opacity:0.7;margin-top:0.5rem">${g.label}</span>
+      </div>
+      <div class="gallery-overlay"><span>Переглянути</span></div>
+    </div>
+  `).join('');
+}
+function filterGallery(cat, el) {
+  document.querySelectorAll('#page-gallery .filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderGallery(cat);
+}
+renderGallery('all');
+
+// ===== FORM =====
+function submitForm() {
+  const name = document.getElementById('nameInput').value.trim();
+  const phone = document.getElementById('phoneInput').value.trim();
+  if (!name) { showToast('Введіть ваше ім\'я'); document.getElementById('nameInput').focus(); return; }
+  if (!phone) { showToast('Введіть номер телефону'); document.getElementById('phoneInput').focus(); return; }
+  document.getElementById('successName').textContent = name;
+  document.getElementById('successPhone').textContent = phone;
+  document.getElementById('bookingForm').style.opacity = '0.3';
+  document.getElementById('bookingForm').style.pointerEvents = 'none';
+  document.getElementById('formSuccess').classList.add('visible');
+  showToast('✓ Заявку успішно надіслано!');
+}
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ===== MIN DATE =====
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('dateInput').min = today;
+document.getElementById('dateInput').value = today;
+</script>
+</body>
+</html>
